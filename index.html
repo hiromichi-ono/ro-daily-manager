@@ -798,101 +798,169 @@ dialog::backdrop{
     height:320px;
   }
 }
+
+[hidden]{display:none!important}
+:root{--green:#68e2c3;--notyet:transparent}
+body.light{--green:#08695b;--notyet:transparent}
+header,body.light header{position:relative;background:#162a42;color:white;flex-wrap:wrap;padding:0 3%;gap:14px}
+header strong{font-size:20px}
+nav,.row,#march,#pingSummary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{gap:0}
+nav button,#pingSummary{color:#c6d6e6;background:transparent;font-weight:600}
+nav button{padding:20px 16px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true],nav button:hover{color:white;background:#ffffff0c;border-color:#63e2c4}
+#pingSummary{margin-left:auto;gap:18px;font-size:12px}
+#pingSummary b{display:block;color:#76ebcf;font:600 16px Consolas,monospace}
+#pingSummary b.slow{color:#ffca74}
+#pingSummary b.bad{color:#ff91a1}
+#stopwatch{position:relative;font:15px Consolas,monospace}
+summary{cursor:pointer;font-weight:700}
+#stopwatch .header-group{position:absolute;right:0;top:30px;background:var(--panel-solid);width:max-content;padding:10px;border-radius:12px;box-shadow:var(--shadow)}
+#timer,#march{font-variant-numeric:tabular-nums}
+#march{position:sticky;top:0;z-index:15;background:#153d43;color:#bcf9eb;padding:8px 3%;gap:16px}
+body.light #march{background:#dcf4ed;color:#105950}
+#march.urgent,body.light #march.urgent{background:#a72639;color:white}
+#marchClock{font:bold 21px Consolas,monospace;vertical-align:middle}
+#march button{padding:5px 12px;border-radius:7px;background:transparent;border:1px solid currentColor;font-size:13px;color:inherit}
+#march .schedule{font-size:13px}
+input[type=checkbox]{width:16px;height:16px;accent-color:#148577;vertical-align:middle}
+.right{margin-left:auto}
+.page{margin:20px auto;padding:0 3%;max-width:2000px}
+#settings{max-width:1000px;margin:auto}
+h1{font-size:22px;margin:0 0 15px}
+.row h1{margin:0}
+small,.muted{color:var(--muted);font-size:13px}
+.btn,#filters button{padding:8px 14px;border-radius:8px;font-size:14px}
+body.light .btn-secondary{background:white;border-color:#cdd9e4}
+.btn-primary,#filters [aria-pressed=true]{background:#117569;color:white;box-shadow:none}
+#filters button:not([aria-pressed=true]){background:transparent;color:var(--muted)}
+#filters{gap:6px;font-size:14px}
+#daily>.tableWrap{background:var(--panel-solid);max-height:max(260px,calc(100dvh - 315px))}
+#table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px}
+#table th,#table td{border-left:0;border-top:0;padding:6px;height:47px}
+#table th{position:sticky;background:var(--panel-solid);z-index:2}
+#table tr:first-child th{top:0;z-index:3}
+#table th:first-child{left:0;min-width:265px}
+#table tr:first-child th:first-child{z-index:4}
+#table .char-col-header{min-width:122px}
+#table .headCell{flex-wrap:nowrap;gap:3px}
+#table .btn-icon,#table .action{font-size:17px;min-width:23px;padding:4px 3px;color:var(--muted);background:transparent;border:none;border-radius:6px}
+#table .action:hover,#table .btn-icon:hover{background:#7293b62e;color:var(--text)}
+#table .action.filled{color:var(--green);background:#28c8a122}
+#table .remove:hover{color:var(--danger)}
+#table .char-label{flex:1;padding:2px;font-size:13px;max-width:180px;overflow-wrap:anywhere}
+.char-label img{display:block;width:66px;height:66px;margin:0 auto 3px;border-radius:6px}
+.char-label small{display:block;font-weight:400}
+#table .quest-label{text-align:left;flex:1;overflow-wrap:anywhere;max-width:340px}
+#table .quest-row small{white-space:nowrap;font-weight:400}
+#table .done{color:var(--green)}
+#table .notyet{color:var(--muted)}
+#table .toggle-cell:hover{outline:2px solid var(--green);outline-offset:-2px}
+.help{margin:12px 0}
+#results summary{margin:0}
+#results[open] summary{margin-bottom:16px}
+#memoTip{position:fixed;z-index:60;pointer-events:none;background:#14273e;color:white;padding:14px 17px;border-radius:9px;box-shadow:var(--shadow);max-width:min(380px,90vw);max-height:55vh;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+#memoTip b{display:block;color:#8ce5d1;margin-bottom:4px}
+#picker{width:min(960px,96vw);max-height:94dvh;padding:0 18px;font-size:14px}
+#picker p{margin:0 0 8px}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+#cards label{display:block;position:relative;text-align:center;border:1px solid var(--panel-border);border-radius:9px;padding:6px;cursor:pointer}
+#cards label:has(:checked){box-shadow:inset 0 0 0 2px var(--green);background:#28c8a116}
+#cards img{display:block;width:clamp(60px,10vh,108px);max-width:100%;margin:auto;border-radius:5px}
+#cards input[type=checkbox]{position:absolute;left:4px;top:4px}
+#cards input[type=text]{text-align:center;padding:4px;margin:4px 0;border-radius:5px}
+#cards small{color:var(--green)}
+.pickerActions{position:sticky;bottom:0;background:var(--panel-solid);padding:12px 0;border-top:1px solid var(--panel-border)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+option{background:var(--panel-solid);color:var(--text)}
+@media(max-width:970px){
+  header{gap:8px;padding:8px 3%;flex-direction:row;align-items:center}
+  nav button{padding:10px}
+  #cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  header strong,#clock,#march .schedule,#filters small{display:none}
+  nav{width:100%;justify-content:center}
+  #pingSummary{margin:0;gap:10px}
+  #pingSummary b,#stopwatch{font-size:13px}
+  #march{gap:8px;font-size:13px}
+  #marchClock{font-size:17px}
+  #march button{margin-left:auto;padding:4px}
+  #daily .toolbar{gap:5px}
+  #daily h1{width:100%}
+  #daily .btn,#filters button{padding:7px;font-size:13px}
+  #table th:first-child{min-width:152px;max-width:152px}
+  #table .quest-row small{display:none}
+  #table .char-col-header{min-width:112px}
+  #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #stopwatch .header-group{position:fixed;top:88px;right:8px}
+}
+#cards canvas{display:block;width:100%;height:auto;margin:3px auto 0;border-radius:4px}
+#cards img{width:clamp(55px,8.5vh,92px)}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="header-group">
-    <button id="themeBtn" class="btn btn-secondary btn-icon" type="button">🌙</button>
-    <button id="resetSettingsBtn" class="btn btn-secondary" type="button">設定リセット</button>
-  </div>
-
-  <div class="header-group">
-    <span id="timer" class="timer-box">00:00:00.000</span>
+  <strong>RO Daily Manager</strong>
+  <nav>
+    <button data-tab="daily" aria-pressed="true">デイリー管理</button>
+    <button data-tab="monitor" aria-pressed="false">Ping監視</button>
+    <button data-tab="settings" aria-pressed="false">設定</button>
+  </nav>
+  <button id="pingSummary" title="Ping監視を開く">
+    <span>現在<b id="currentMs">--</b></span>
+    <span>30秒平均<b id="shortMs">--</b></span>
+    <span>15分平均<b id="longMs">--</b></span>
+  </button>
+  <div id="clock" class="clock-box"></div>
+  <details id="stopwatch">
+    <summary><span id="timer">00:00:00.000</span> ▾</summary>
+    <div class="header-group">
     <button id="startTimerBtn" class="btn btn-primary" type="button">START</button>
     <button id="stopTimerBtn" class="btn btn-secondary" type="button">STOP</button>
     <button id="resetTimerBtn" class="btn btn-secondary" type="button">RESET</button>
-  </div>
-
-  <div id="clock" class="clock-box"></div>
+    </div>
+  </details>
 </header>
-
+<aside id="march" aria-label="マッスルマーチ">
+  <b>マッスルマーチ</b>
+  <span id="marchNext"></span>
+  <span>あと <output id="marchClock" aria-live="off"></output></span>
+  <span class="schedule right">毎時 05・25・45 分（日本時間）</span>
+  <button id="marchOptions">タイマー設定</button>
+</aside>
 <div class="page">
-  <div class="hero">
-    <div>
-      <h1>RO Daily Manager</h1>
-      <p>デイリー管理 / タイマー / Ping Monitor / URL共有</p>
+  <main id="daily">
+    <div class="toolbar row">
+      <h1>周回チェック</h1>
+      <small id="count"></small>
+      <button id="openQuestBtn" class="btn btn-secondary right">＋ クエスト</button>
+      <button id="openCharBtn" class="btn btn-secondary">＋ キャラ</button>
+      <button id="importImage" title="5列×3行のキャラ一覧に合わせて切り取った画像を選択" class="btn btn-primary">画像からキャラを選ぶ</button>
+      <input type="file" accept="image/*" id="capture" hidden>
     </div>
-    <span id="pingState" class="status-chip off">STOPPED</span>
-  </div>
-
-  <section class="panel ping-monitor-panel">
-    <h2 class="panel-title">Ping Monitor</h2>
-    <div class="toolbar">
-      <button id="togglePingBtn" class="btn btn-primary" type="button">Ping Monitor ON</button>
-      <button id="clearPingBtn" class="btn btn-secondary" type="button">履歴クリア</button>
-      <button id="openPingAnalysisBtn" class="btn btn-secondary" type="button">拡大分析</button>
-      <label class="ping-range-control">表示範囲
-        <select id="pingLiveRange">
-          <option value="1">1分</option>
-          <option value="5">5分</option>
-          <option value="15">15分</option>
-          <option value="30">30分</option>
-          <option value="60">60分</option>
-        </select>
-      </label>
+    <div class="toolbar row" id="filters">
+      <button data-cycle="all" aria-pressed="true">すべて</button>
+      <button data-cycle="daily">毎日</button>
+      <button data-cycle="three">3日</button>
+      <button data-cycle="weekly">毎週</button>
+      <label><input type="checkbox" id="pending"> 未完了がある行のみ</label>
+      <small class="right">≡ をドラッグで並べ替え　名前を右クリックで編集</small>
     </div>
-    <div class="subtle">通常グラフは1秒間隔で最大60分。拡大分析用に6時間分を端末内へ保存します。</div>
-
-    <div class="metrics">
-      <div class="metric-card">
-        <div class="metric-label">現在</div>
-        <div class="metric-value"><span id="pingNow">--</span><span class="metric-unit">ms</span></div>
-      </div>
-      <div class="metric-card">
-        <div id="pingAvgLabel" class="metric-label">1分平均</div>
-        <div class="metric-value"><span id="pingAvg">--</span><span class="metric-unit">ms</span></div>
-      </div>
-      <div class="metric-card">
-        <div id="pingMaxLabel" class="metric-label">1分最大</div>
-        <div class="metric-value"><span id="pingMax">--</span><span class="metric-unit">ms</span></div>
-      </div>
-    </div>
-
-    <div class="chart-wrap">
-      <canvas id="chart"></canvas>
-    </div>
-  </section>
-
-  <div class="grid secondary-grid">
-    <section class="panel">
-      <h2 class="panel-title">デイリー管理</h2>
-      <div class="toolbar">
-        <button id="openCharBtn" class="btn btn-primary" type="button">キャラ編集</button>
-        <button id="openQuestBtn" class="btn btn-secondary" type="button">クエスト編集</button>
-      </div>
       <div class="tableWrap">
         <table id="table"></table>
       </div>
-    </section>
-
-    <section class="panel">
-      <h2 class="panel-title">URL共有</h2>
-      <div class="url-box">
-        <div class="subtle">現在の状態を URL に埋め込みます。</div>
-        <textarea id="urlBox" placeholder="ここに共有URLが表示されます"></textarea>
-        <div class="toolbar" style="margin-bottom:0">
-          <button id="exportUrlBtn" class="btn btn-primary" type="button">URLを生成してコピー</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section class="panel completion-dashboard">
+    <div class="row help">
+      <button id="appendQuest" class="btn btn-secondary">＋ クエスト</button>
+      <small>クリックで未・済を切替　／　済を右クリックで完了時刻を編集</small>
+    </div>
+    <details id="results" class="panel completion-dashboard">
+      <summary>攻略実績</summary>
     <div class="dashboard-header">
-      <h2 class="panel-title">攻略実績</h2>
+      <h2 class="panel-title">月別集計</h2>
       <select id="dashboardQuestFilter" class="dashboard-filter" aria-label="表示するダンジョン">
         <option value="all">全ダンジョン / クエスト</option>
       </select>
@@ -930,9 +998,106 @@ dialog::backdrop{
         </table>
       </div>
     </div>
-  </section>
-</div>
+    </details>
+  </main>
+  <div id="monitor" hidden>
+    <div class="row toolbar"><h1>Ping監視</h1><span id="pingState" class="status-chip off"></span></div>
+    <p class="subtle">GoogleへのHTTP応答時間を計測します。計測中は別のタブでも更新します。</p>
+  <section class="panel ping-monitor-panel">
+    
+    <div class="toolbar">
+      <button id="togglePingBtn" class="btn btn-primary" type="button">Ping Monitor ON</button>
+      <button id="clearPingBtn" class="btn btn-secondary" type="button">履歴クリア</button>
+      <button id="openPingAnalysisBtn" class="btn btn-secondary" type="button">拡大分析</button>
+      <label class="ping-range-control">表示範囲
+        <select id="pingLiveRange">
+          <option value="1">1分</option>
+          <option value="5">5分</option>
+          <option value="15">15分</option>
+          <option value="30">30分</option>
+          <option value="60">60分</option>
+        </select>
+      </label>
+    </div>
+    <div class="subtle">通常グラフは1秒間隔で最大60分。拡大分析用に6時間分を端末内へ保存します。</div>
 
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">現在</div>
+        <div class="metric-value"><span id="pingNow">--</span><span class="metric-unit">ms</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="pingAvgLabel" class="metric-label">1分平均</div>
+        <div class="metric-value"><span id="pingAvg">--</span><span class="metric-unit">ms</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="pingMaxLabel" class="metric-label">1分最大</div>
+        <div class="metric-value"><span id="pingMax">--</span><span class="metric-unit">ms</span></div>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+    </div>
+  </section>
+  </div>
+  <div id="settings" hidden>
+    <h1>設定</h1>
+    <div class="panel" id="marchSettings">
+    <div class="row">
+      <b>マッスルマーチ</b>
+      <label class="right"><input type="checkbox" id="marchEnabled" checked>タイマー</label>
+      <label><input type="checkbox" id="desktopEnabled">デスクトップ通知</label>
+      <button class="btn btn-secondary" id="testNotice" disabled>通知テスト</button>
+    </div>
+    <p>毎時05分・25分・45分（日本時間）までの残り時間を表示し、1分前から赤色で強調します。</p>
+    <p>ページを開いている間、5分前・1分前・開始時に無音で通知します。</p>
+    <p class="muted" id="noticeStatus" role="status"></p>
+  </div>
+    <section class="panel row"><b>表示テーマ</b><button id="themeBtn" class="btn btn-secondary right" title="ライト・ダーク切替"></button></section>
+    <section class="panel">
+      <h2 class="panel-title">URL共有</h2>
+      <div class="url-box">
+        <div class="subtle">キャラ・クエスト・進捗・履歴を共有します。画像とメモは含みません。</div>
+        <textarea id="urlBox" placeholder="ここに共有URLが表示されます"></textarea>
+        <div class="toolbar" style="margin-bottom:0">
+          <button id="exportUrlBtn" class="btn btn-primary" type="button">URLを生成してコピー</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel row"><b>登録内容と進捗の初期化</b>
+      <button id="resetSettingsBtn" class="btn btn-danger right">設定リセット</button>
+    </section>
+  </div>
+</div>
+<dialog id="memoEditor">
+  <form>
+    <h3 id="memoTitle" class="dialog-title"></h3>
+    <textarea id="memoText" rows="7" placeholder="必要装備、持ち物、注意点など" autofocus></textarea>
+    <p class="subtle">空欄で保存するとメモを削除します。</p>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" type="button" data-close="memoEditor">キャンセル</button>
+      <button class="btn btn-primary">保存</button>
+    </div>
+  </form>
+</dialog>
+<div id="memoTip" role="tooltip" hidden></div>
+<dialog id="picker">
+  <div class="row">
+    <h3>管理するキャラを選択</h3>
+    <button class="btn btn-secondary right" id="selectAll">全選択</button>
+    <button class="btn btn-secondary" id="selectNone">選択解除</button>
+  </div>
+  <p>元の画像と照らし合わせて名前を修正してください。同名のキャラは画像のみ更新します。</p>
+  <div id="ocrStatus" role="status"></div>
+  <div id="cards"></div>
+  <datalist id="existingNames"></datalist>
+  <div class="row pickerActions">
+    <b id="selection" role="status"></b>
+    <button class="btn btn-secondary right" data-close="picker">キャンセル</button>
+    <button class="btn btn-primary" id="apply">選択を反映</button>
+  </div>
+</dialog>
 <dialog id="pingAnalysisDialog" class="ping-analysis-dialog">
   <div class="analysis-header">
     <h3 class="dialog-title">Ping 詳細分析</h3>
@@ -1114,6 +1279,8 @@ const completionTotalEl = $("completionTotal");
 const completionInsightEl = $("completionInsight");
 const completionQuestRowsEl = $("completionQuestRows");
 
+let savedData;
+let loadFailed = false;
 let data = loadData();
 let dragState = null;
 let contextTarget = null;
@@ -1121,7 +1288,20 @@ let cellTimeEditTarget = null;
 let completionChart = null;
 
 function save(){
-  localStorage.setItem("data", JSON.stringify(data));
+  try{
+    if(loadFailed || savedData !== localStorage.getItem("data")){
+      throw new Error("Stored data changed or is unreadable");
+    }
+    const next = JSON.stringify(data);
+    localStorage.setItem("data",next);
+    savedData = next;
+  }catch(error){
+    data = loadData();
+    render();
+    alert(loadFailed ? "保存データが読み込めないため、上書きを停止しました。" :
+      "保存できませんでした。他のタブでの変更や空き容量をご確認ください。保存済みの状態に戻しました。");
+    throw error;
+  }
 }
 
 function resetAppSettings(){
@@ -1130,7 +1310,13 @@ function resetAppSettings(){
 
   data = { chars: [], quests: [], log: {}, history: [] };
   localStorage.removeItem("data");
+  savedData = null;
+  loadFailed = false;
   localStorage.removeItem("theme");
+  for(const key of ["ro.march","ro.notice","ro.ping"]) localStorage.removeItem(key);
+  marchEnabled.checked = true;
+  desktopEnabled.checked = false;
+  refreshTimer();
 
   document.body.classList.remove("light");
   updateThemeButton();
@@ -1166,11 +1352,13 @@ function normalizeQuestType(type){
 
 function loadData(){
   try{
-    const parsed = JSON.parse(localStorage.getItem("data") || '{"chars":[],"quests":[],"log":{}}');
-    const normalized = normalizeImportedData(parsed);
-    localStorage.setItem("data", JSON.stringify(normalized));
-    return normalized;
+    savedData = localStorage.getItem("data");
+    const parsed = JSON.parse(savedData || '{"chars":[],"quests":[],"log":{}}');
+    const result = normalizeImportedData(parsed);
+    loadFailed = false;
+    return result;
   }catch(error){
+    loadFailed = true;
     console.error("Local data parse failed", error);
     return { chars: [], quests: [], log: {}, history: [] };
   }
@@ -1199,12 +1387,14 @@ function normalizeImportedData(raw){
     .map((quest) => ({
       id: Number(quest.id),
       name: String(quest.name || ""),
-      type: normalizeQuestType(quest.type)
+      type: normalizeQuestType(quest.type),
+      memo: String(quest.memo || "")
     }));
 
   safe.chars = safe.chars.map((char) => ({
     name: String(char?.name || ""),
-    lv: String(char?.lv || "")
+    lv: String(char?.lv || ""),
+    avatar: /^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(char?.avatar) ? char.avatar : ""
   })).filter((char) => char.name);
 
   safe.history = safe.history
@@ -1301,7 +1491,8 @@ function openChar(){
 
 function openQuest(){
   questNameEl.value = "";
-  questTypeEl.value = "daily";
+  const cycle = document.querySelector('[data-cycle][aria-pressed="true"]').dataset.cycle;
+  questTypeEl.value = cycle === "all" ? "daily" : cycle;
   questDialog.showModal();
   questNameEl.focus();
 }
@@ -1371,6 +1562,7 @@ function saveChar(){
   save();
   render();
   closeDialog("charDialog");
+  tableEl.parentElement.scrollLeft = tableEl.parentElement.scrollWidth;
 }
 
 /* クエスト */
@@ -1383,10 +1575,14 @@ function saveQuest(){
     return;
   }
 
+  $("pending").checked = false;
+  const active = document.querySelector('[data-cycle][aria-pressed="true"]');
+  if(active.dataset.cycle !== "all" && active.dataset.cycle !== type) $("filters").firstElementChild.click();
   data.quests.push({ id: Date.now(), name, type });
   save();
   render();
   closeDialog("questDialog");
+  tableEl.parentElement.scrollTop = tableEl.parentElement.scrollHeight;
 }
 
 function renameChar(oldName){
@@ -1411,7 +1607,7 @@ function renameChar(oldName){
 
   const nextLog = {};
   Object.entries(data.log).forEach(([key, value]) => {
-    if(key.startsWith(oldName + "_")){
+    if(key.slice(0,key.lastIndexOf("_")) === oldName){
       nextLog[trimmedName + key.slice(oldName.length)] = value;
     }else{
       nextLog[key] = value;
@@ -1833,6 +2029,13 @@ function renderDashboard(){
 
 /* 描画 */
 function render(){
+  hideMemo();
+  const cycle = document.querySelector('[data-cycle][aria-pressed="true"]').dataset.cycle;
+  const visible = data.quests.filter(q => {
+    if(cycle !== "all" && cycle !== q.type) return false;
+    return !$("pending").checked || data.chars.some(c => !isDone(q,data.log[c.name+"_"+q.id]));
+  });
+  $("count").textContent = data.chars.length+"キャラ・"+visible.length+"件表示";
   let html = "<tr><th>クエスト / キャラ</th>";
 
   data.chars.forEach((c) => {
@@ -1840,7 +2043,11 @@ function render(){
       <th class="char-col-header" data-char-name="${escapeHtml(c.name)}">
         <div class="headCell">
           <button class="btn btn-secondary btn-icon char-drag-handle" type="button" draggable="true" data-name="${escapeHtml(c.name)}" title="ドラッグして並び替え">≡</button>
-          <span class="entity-label char-label" data-name="${escapeHtml(c.name)}">${escapeHtml(c.name)}${c.lv ? `(Lv${escapeHtml(c.lv)})` : ""}</span>
+          <span class="entity-label char-label" data-name="${escapeHtml(c.name)}">
+            ${c.avatar ? '<img draggable="false" src="'+escapeHtml(c.avatar)+'" alt="">' : ""}
+            ${escapeHtml(c.name)}${c.lv ? '<small>Lv. '+escapeHtml(c.lv)+'</small>' : ""}
+          </span>
+          <button class="action remove" aria-label="キャラを削除" title="キャラを削除">🗑</button>
         </div>
       </th>
     `;
@@ -1848,16 +2055,19 @@ function render(){
 
   html += "</tr>";
 
-  if(!data.quests.length){
-    html += `<tr><td colspan="${Math.max(1, data.chars.length + 1)}" class="empty">クエストがありません</td></tr>`;
+  if(!visible.length){
+    html += `<tr><td colspan="${data.chars.length+1}" class="empty">${data.quests.length ? "該当するクエストはありません" : "「＋ クエスト」で追加してください"}</td></tr>`;
   }else{
-    data.quests.forEach((q) => {
+    visible.forEach((q) => {
       html += `
         <tr class="quest-row" data-quest-id="${q.id}">
           <th>
             <div class="headCell">
               <button class="btn btn-secondary btn-icon quest-drag-handle" type="button" draggable="true" data-id="${q.id}" title="ドラッグして並び替え">≡</button>
               <span class="entity-label quest-label" data-id="${q.id}">${escapeHtml(q.name)}</span>
+              <button class="action memo${q.memo ? " filled" : ""}" aria-label="メモを編集">✎</button>
+              <small>${{daily:"毎日",three:"3日",weekly:"毎週"}[q.type]}</small>
+              <button class="action remove" aria-label="クエストを削除" title="クエストを削除">🗑</button>
             </div>
           </th>
       `;
@@ -1869,7 +2079,7 @@ function render(){
           const t = data.log[c.name + "_" + q.id];
           const done = isDone(q, t);
           const resetAtTime = done && t ? getResetTime(q, t) : null;
-          let cellText = done ? "済" : "未";
+          let cellText = done ? "✓ 済" : "未";
 
           if(done && q.type === "three" && t && resetAtTime){
             const doneWeekday = getWeekdayJp(t);
@@ -1901,7 +2111,7 @@ function render(){
 function delChar(name){
   data.chars = data.chars.filter(c => c.name !== name);
   Object.keys(data.log).forEach((key) => {
-    if(key.startsWith(name + "_")){
+    if(key.slice(0,key.lastIndexOf("_")) === name){
       delete data.log[key];
     }
   });
@@ -2206,12 +2416,7 @@ tableEl.addEventListener("drop", (event) => {
     clearDragState();
 
     if(targetCharName !== dragState.id){
-      const fromLabel = dragState.id;
-      const toLabel = targetCharName;
-      const directionLabel = placeAfter ? "後ろ" : "前";
-      if(confirm(`キャラクター「${fromLabel}」を「${toLabel}」の${directionLabel}へ移動しますか？`)){
-        moveChar(dragState.id, targetCharName, placeAfter);
-      }
+      moveChar(dragState.id, targetCharName, placeAfter);
     }
 
     dragState = null;
@@ -2229,12 +2434,7 @@ tableEl.addEventListener("drop", (event) => {
   clearDragState();
 
   if(targetQuestId !== dragState.id){
-    const fromQuest = data.quests.find((quest) => quest.id === dragState.id);
-    const toQuest = data.quests.find((quest) => quest.id === targetQuestId);
-    const directionLabel = placeAfter ? "後ろ" : "前";
-    if(fromQuest && toQuest && confirm(`クエスト「${fromQuest.name}」を「${toQuest.name}」の${directionLabel}へ移動しますか？`)){
-      moveQuest(dragState.id, targetQuestId, placeAfter);
-    }
+    moveQuest(dragState.id, targetQuestId, placeAfter);
   }
 
   dragState = null;
@@ -2265,7 +2465,7 @@ let pingDetailTimestamps = [];
 let pingAnalysisSelection = null;
 let pingAnalysisDragStart = null;
 
-completionChart = new Chart(completionChartCanvas, {
+completionChart = window.Chart && new Chart(completionChartCanvas, {
   type: "bar",
   data: {
     labels: [],
@@ -2300,7 +2500,7 @@ completionChart = new Chart(completionChartCanvas, {
   }
 });
 
-const pingChart = new Chart(chartCanvas, {
+const pingChart = window.Chart && new Chart(chartCanvas, {
   type: "line",
   data: {
     labels: [],
@@ -2366,7 +2566,7 @@ const pingSelectionPlugin = {
   }
 };
 
-const pingAnalysisChart = new Chart(pingAnalysisChartCanvas, {
+const pingAnalysisChart = window.Chart && new Chart(pingAnalysisChartCanvas, {
   type: "line",
   data: {
     labels: [],
@@ -2436,7 +2636,7 @@ const pingAnalysisChart = new Chart(pingAnalysisChartCanvas, {
   plugins: [pingSelectionPlugin]
 });
 
-const pingDetailChart = new Chart(pingDetailChartCanvas, {
+const pingDetailChart = window.Chart && new Chart(pingDetailChartCanvas, {
   type: "line",
   data: {
     labels: [],
@@ -2507,6 +2707,7 @@ const pingDetailChart = new Chart(pingDetailChartCanvas, {
 });
 
 function updatePingUi(){
+  updateSummary();
   pingStateEl.textContent = pingOn ? "RUNNING" : "STOPPED";
   pingStateEl.classList.toggle("on", pingOn);
   pingStateEl.classList.toggle("off", !pingOn);
@@ -2732,6 +2933,7 @@ function getPingLiveSamples(now = Date.now()){
 }
 
 function updatePingStats(){
+  updateSummary();
   const rangeMinutes = getPingLiveRangeMinutes();
   const samples = getPingLiveSamples();
   const successful = samples.filter((entry) => entry[1] !== null);
@@ -2756,6 +2958,7 @@ function updatePingStats(){
 }
 
 function refreshPingChart(){
+  if(!pingChart || $("monitor").hidden) return;
   const samples = getPingLiveSamples();
   const rangeMinutes = getPingLiveRangeMinutes();
   pingChart.data.labels = samples.map((entry) => formatPingSecond(entry[0]));
@@ -2776,6 +2979,7 @@ function resetPingAnalysisSelection(){
 }
 
 function refreshPingAnalysisChart(resetSelection = false){
+  if(!pingAnalysisChart) return;
   prunePingHistory();
   prunePingRawHistory();
   const currentMinute = Math.floor(Date.now() / PING_BUCKET_MS) * PING_BUCKET_MS;
@@ -2901,6 +3105,7 @@ function getPingAnalysisMinute(event){
 }
 
 function openPingAnalysis(){
+  if(!pingAnalysisChart) return alert("グラフを読み込めませんでした。再読み込みしてください。");
   pingAnalysisDialog.showModal();
   requestAnimationFrame(() => {
     pingAnalysisChart.resize();
@@ -2909,15 +3114,22 @@ function openPingAnalysis(){
   });
 }
 
+let pingRequest;
 async function samplePing(){
+  if(pingRequest) return;
+  const controller = new AbortController();
+  pingRequest = controller;
+  const timeout = setTimeout(() => controller.abort(),10000);
   const start = performance.now();
 
   try{
     await fetch("https://www.google.com/generate_204?ts=" + Date.now(), {
       mode: "no-cors",
+      signal: controller.signal,
       cache: "no-store"
     });
 
+    if(controller !== pingRequest) return;
     const ms = Math.round(performance.now() - start);
     recordPing(ms);
 
@@ -2925,9 +3137,14 @@ async function samplePing(){
     refreshPingChart();
     if(pingAnalysisDialog.open) refreshPingAnalysisChart();
   }catch(error){
+    if(controller !== pingRequest) return;
     recordPingFailure();
+    updatePingStats();
     pingNowEl.textContent = "ERR";
     if(pingAnalysisDialog.open) refreshPingAnalysisChart();
+  }finally{
+    clearTimeout(timeout);
+    if(controller === pingRequest) pingRequest = null;
   }
 }
 
@@ -2941,6 +3158,8 @@ function startPing(){
 
 function stopPing(){
   if(!pingOn) return;
+  pingRequest?.abort();
+  pingRequest = null;
   pingOn = false;
   updatePingUi();
 
@@ -2952,6 +3171,7 @@ function stopPing(){
 }
 
 function togglePing(){
+  localStorage.setItem("ro.ping",pingOn ? "off" : "on");
   if(pingOn){
     stopPing();
   }else{
@@ -2960,6 +3180,8 @@ function togglePing(){
 }
 
 function clearPing(){
+  pingRequest?.abort();
+  pingRequest = null;
   pingHistory = [];
   pingRecentSamples = [];
   pingRawHistory = [];
@@ -2977,8 +3199,13 @@ refreshPingChart();
 
 /* URL */
 function exportURL(){
-  const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
-  const url = location.origin + location.pathname + "?d=" + encoded;
+  const shared = {
+    ...data,
+    chars:data.chars.map(({name,lv}) => ({name,lv})),
+    quests:data.quests.map(({id,name,type}) => ({id,name,type}))
+  };
+  const encoded = btoa(encodeURIComponent(JSON.stringify(shared)));
+  const url = location.origin + location.pathname + "?d=" + encodeURIComponent(encoded);
   urlBox.value = url;
 
   if(navigator.clipboard && window.isSecureContext){
@@ -3001,6 +3228,12 @@ function exportURL(){
 
     const shouldImport = !hasMeaningfulData(data) || confirm("URLのデータを読み込みますか？\n現在のローカルデータは上書きされます。\nキャンセルで現在データを維持します。");
     if(shouldImport){
+      for(const char of imported.chars){
+        char.avatar = data.chars.find(c => c.name === char.name)?.avatar || "";
+      }
+      for(const quest of imported.quests){
+        quest.memo = data.quests.find(q => q.id === quest.id)?.memo || "";
+      }
       data = imported;
       save();
     }
@@ -3077,7 +3310,405 @@ document.querySelectorAll("[data-close]").forEach((btn) => {
   btn.addEventListener("click", () => closeDialog(btn.dataset.close));
 });
 
+const tabs = document.querySelectorAll("nav [data-tab]");
+tabs.forEach(tab => {
+  tab.onclick = () => {
+    for(const button of tabs){
+      button.setAttribute("aria-pressed",button === tab);
+      $(button.dataset.tab).hidden = button !== tab;
+    }
+    hideContextMenu();
+    hideTimeInfoPopup();
+    if(!$("monitor").hidden){
+      pingChart?.resize();
+      refreshPingChart();
+    }
+    if(!$("daily").hidden) completionChart?.resize();
+  };
+});
+$("results").ontoggle = () => {
+  if($("results").open) completionChart?.resize();
+};
+$("pingSummary").onclick = () => tabs[1].click();
+$("appendQuest").onclick = openQuest;
+$("pending").onchange = render;
+$("filters").onclick = event => {
+  const button = event.target.closest("[data-cycle]");
+  if(!button) return;
+  document.querySelectorAll("[data-cycle]").forEach(item => {
+    item.setAttribute("aria-pressed",item === button);
+  });
+  render();
+};
+
+function updateSummary(){
+  const now = Date.now();
+  const recent = pingRawHistory.filter(([time]) => time >= now-900000 && time <= now);
+  const good = recent.filter(([,value]) => value !== null);
+  function average(samples){
+    if(!samples.length) return undefined;
+    return Math.round(samples.reduce((sum,[,ms]) => sum+ms,0)/samples.length);
+  }
+  function metric(id,value){
+    const element = $(id);
+    element.textContent = value === undefined ? "--" : value === null ? "ERR" : value+" ms";
+    element.classList.toggle("slow",value >= 80 && value < 150);
+    element.classList.toggle("bad",value === null || value >= 150);
+  }
+  const last = recent.at(-1);
+  metric("currentMs",pingOn && last && now-last[0]<10000 ? last[1] : undefined);
+  metric("shortMs",average(good.filter(([time]) => time >= now-30000)));
+  metric("longMs",average(good));
+}
+
+const memoTip = $("memoTip");
+function hideMemo(){
+  memoTip.hidden = true;
+}
+function showMemo(event){
+  const label = event.target.closest(".quest-label,.memo");
+  if(!label || dragState || $("memoEditor").open) return;
+  const quest = data.quests.find(q => q.id === Number(label.closest("tr").dataset.questId));
+  if(!quest) return;
+  const title = document.createElement("b");
+  title.textContent = quest.name;
+  memoTip.replaceChildren(title,quest.memo || "鉛筆ボタンでメモを追加");
+  memoTip.hidden = false;
+  memoTip.style.left = "0px";
+  const rect = label.getBoundingClientRect();
+  memoTip.style.left = Math.max(8,Math.min(rect.right+10,innerWidth-memoTip.offsetWidth-12))+"px";
+  memoTip.style.top = Math.max(8,Math.min(rect.top,innerHeight-memoTip.offsetHeight-12))+"px";
+}
+tableEl.addEventListener("mouseover",showMemo);
+tableEl.addEventListener("focusin",showMemo);
+tableEl.addEventListener("mouseout",hideMemo);
+tableEl.addEventListener("focusout",hideMemo);
+document.addEventListener("scroll",hideMemo,true);
+document.addEventListener("dragstart",hideMemo);
+document.addEventListener("keydown",event => {
+  if(event.key === "Escape") hideMemo();
+});
+tableEl.addEventListener("click",event => {
+  const action = event.target.closest(".action");
+  if(!action) return;
+  hideMemo();
+  const header = action.closest(".char-col-header");
+  if(header){
+    const name = header.dataset.charName;
+    if(confirm("キャラ「"+name+"」と現在の進捗を削除しますか？")) delChar(name);
+    return;
+  }
+  const id = Number(action.closest("tr").dataset.questId);
+  const quest = data.quests.find(q => q.id === id);
+  if(!quest) return;
+  if(action.classList.contains("remove")){
+    if(confirm("クエスト「"+quest.name+"」とメモ・現在の進捗を削除しますか？")) delQuest(id);
+    return;
+  }
+  $("memoTitle").textContent = quest.name+" のメモ";
+  $("memoText").value = quest.memo || "";
+  $("memoEditor").querySelector("form").onsubmit = submit => {
+    submit.preventDefault();
+    quest.memo = $("memoText").value.trim();
+    save();
+    $("memoEditor").close();
+    render();
+  };
+  $("memoEditor").showModal();
+});
+$("memoEditor").onclose = hideMemo;
+
+
+// 5列×3行のキャラ選択画面。元画像と名前欄は保存しない。
+const picker = $("picker");
+let candidates = [];
+let activeWorker;
+let ocrLibrary;
+function loadOcr(){
+  if(!ocrLibrary){
+    ocrLibrary = new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+      script.onload = resolve;
+      script.onerror = () => {
+        ocrLibrary = null;
+        reject(new Error("OCR unavailable"));
+      };
+      document.head.append(script);
+    });
+  }
+  return ocrLibrary;
+}
+
+function reviewSelection(){
+  let additions = 0;
+  let updates = 0;
+  let error = "";
+  const seen = new Set();
+  for(const item of candidates){
+    const name = item.field.value.trim();
+    const existing = data.chars.some(c => c.name === name);
+    item.note.textContent = existing ? "登録済み・画像更新" : name ? "新規追加" : "名前を入力";
+    if(!item.check.checked) continue;
+    if(!name) error = "選択したキャラの名前を入力してください";
+    else if(seen.has(name)) error = "選択した名前が重複しています";
+    seen.add(name);
+    if(existing) updates++;
+    else additions++;
+  }
+  $("selection").textContent = error || (seen.size+" / 15 選択　新規 "+additions+"人　画像更新 "+updates+"人");
+  $("apply").disabled = !!error || !seen.size;
+}
+
+function createCandidate(image,index){
+  const x = 27+(index%5)*196.4;
+  const y = 31+Math.floor(index/5)*244;
+  function crop(left,top,width,height,scale){
+    const canvas = document.createElement("canvas");
+    canvas.width = width*scale;
+    canvas.height = height*scale;
+    const ctx = canvas.getContext("2d");
+    const sx = image.naturalWidth/998;
+    const sy = image.naturalHeight/742;
+    ctx.drawImage(image,left*sx,top*sy,width*sx,height*sy,0,0,canvas.width,canvas.height);
+    return canvas;
+  }
+  const avatar = crop(x,y,160,160,1);
+  const ctx = avatar.getContext("2d");
+  ctx.fillStyle = "white";
+  ctx.fillRect(125,0,35,24);
+  // 選択中の枠に表示される Add-Ons ボタンを除外
+  const [r,g,b] = ctx.getImageData(149,105,1,1).data;
+  if(b-r>18 && g>115) ctx.fillRect(127,24,33,136);
+  const label = document.createElement("label");
+  label.innerHTML = '<input type="checkbox"><img alt=""><input type="text" list="existingNames" placeholder="キャラ名"><small></small>';
+  const [check,field] = label.querySelectorAll("input");
+  check.setAttribute("aria-label",(index+1)+"番を選択");
+  field.setAttribute("aria-label",(index+1)+"番の名前");
+  const avatarUrl = avatar.toDataURL("image/webp",0.91);
+  label.querySelector("img").src = avatarUrl;
+  $("cards").append(label);
+  const item = {check,field,avatarUrl,note:label.querySelector("small"),nameImage:crop(x-3,y+173,166,26,4)};
+  field.before(item.nameImage);
+  check.onchange = reviewSelection;
+  field.oninput = () => {
+    item.edited = true;
+    reviewSelection();
+  };
+  return item;
+}
+
+async function readNames(batch){
+  const status = $("ocrStatus");
+  status.textContent = "名前認識を準備中…　手入力もできます。";
+  let worker;
+  try{
+    await loadOcr();
+    if(batch !== candidates) return;
+    worker = await Tesseract.createWorker(["jpn","eng"],1,{
+      workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+      errorHandler:() => {
+        if(batch === candidates) status.textContent = "名前を認識できませんでした。手入力してください。";
+      }
+    });
+    if(batch !== candidates) return;
+    activeWorker = worker;
+    await worker.setParameters({tessedit_pageseg_mode:"7"});
+    for(const [index,item] of batch.entries()){
+      if(batch !== candidates) return;
+      status.textContent = "名前を認識中… "+(index+1)+" / 15";
+      const result = await worker.recognize(item.nameImage);
+      if(batch !== candidates) return;
+      if(!item.edited && document.activeElement !== item.field){
+        const detected = result.data.text.trim().replace(/\s+/g,"");
+        const match = data.chars.find(c => c.name.replace(/\s+/g,"") === detected);
+        item.field.value = match?.name || detected;
+        reviewSelection();
+      }
+    }
+    status.textContent = "読み取り完了。名前の誤りは入力欄で修正できます。";
+  }catch{
+    if(batch === candidates) status.textContent = "名前を認識できませんでした。手入力してください。";
+  }finally{
+    if(activeWorker === worker) activeWorker = null;
+    worker?.terminate();
+  }
+}
+
+$("importImage").onclick = () => $("capture").click();
+$("capture").onchange = async event => {
+  const file = event.target.files[0];
+  if(!file) return;
+  event.target.value = "";
+  const image = new Image();
+  image.src = URL.createObjectURL(file);
+  try{
+    await image.decode();
+    if(Math.abs(image.naturalWidth/image.naturalHeight-998/742)>0.14){
+      alert("5列×3行のキャラ一覧に合わせて余白を切り取ってください。");
+      return;
+    }
+    $("existingNames").replaceChildren(...data.chars.map(c => new Option(c.name,c.name)));
+    $("cards").replaceChildren();
+    candidates = Array.from({length:15},(_,index) => createCandidate(image,index));
+    reviewSelection();
+    picker.showModal();
+    picker.scrollTop = 0;
+    readNames(candidates);
+  }catch{
+    alert("画像を開けませんでした。PNGまたはJPEGの画像を選択してください。");
+  }finally{
+    URL.revokeObjectURL(image.src);
+  }
+};
+picker.onclose = () => {
+  candidates = [];
+  activeWorker?.terminate();
+  activeWorker = null;
+  $("cards").replaceChildren();
+};
+function selectCandidates(checked){
+  candidates.forEach(item => item.check.checked = checked);
+  reviewSelection();
+}
+$("selectAll").onclick = () => selectCandidates(true);
+$("selectNone").onclick = () => selectCandidates(false);
+$("apply").onclick = () => {
+  reviewSelection();
+  if($("apply").disabled) return;
+  const before = data.chars.length;
+  for(const {check,field,avatarUrl} of candidates){
+    if(!check.checked) continue;
+    const name = field.value.trim();
+    const char = data.chars.find(c => c.name === name);
+    if(char) char.avatar = avatarUrl;
+    else data.chars.push({name,lv:"",avatar:avatarUrl});
+  }
+  save();
+  picker.close();
+  render();
+  const box = tableEl.parentElement;
+  if(data.chars.length>before) box.scrollLeft = box.scrollWidth;
+};
+
+const march = $("march");
+const marchEnabled = $("marchEnabled");
+const minute = 60000;
+const period = 20 * minute;
+const desktopEnabled = $("desktopEnabled");
+const testNotice = $("testNotice");
+const noticeStatus = $("noticeStatus");
+const canNotify = window.isSecureContext && 'Notification' in window &&
+  typeof Notification.requestPermission==='function' && 'silent' in Notification.prototype;
+marchEnabled.checked = localStorage.getItem("ro.march") !== "off";
+desktopEnabled.checked = localStorage.getItem("ro.notice") === "on";
+let requesting = false;
+let checkedUntil = Date.now();
+function updateNotices(message){
+  if(!canNotify || Notification.permission!=='granted') desktopEnabled.checked = false;
+  desktopEnabled.disabled = requesting || !canNotify || !marchEnabled.checked;
+  testNotice.disabled = desktopEnabled.disabled || !desktopEnabled.checked;
+  if(!canNotify) message = 'この環境では無音通知を利用できません。対応ブラウザでHTTPS版を開いてください。';
+  else if(!marchEnabled.checked) message = 'タイマー停止中は通知も停止します。';
+  else if(requesting) message = 'ブラウザで通知を許可してください。';
+  else if(Notification.permission==='denied') message = 'ブラウザのサイト設定で通知を許可してください。';
+  noticeStatus.textContent = message || (desktopEnabled.checked
+    ? '通知はオンです。ブラウザの休止や集中モードで通知が遅れたり、非表示になったりする場合があります。'
+    : '通知はオフです。');
+}
+desktopEnabled.onchange = async () => {
+  if(desktopEnabled.checked && canNotify && Notification.permission==='default'){
+    requesting = true;
+    updateNotices();
+    try{
+      desktopEnabled.checked = await Notification.requestPermission()==='granted';
+    }catch{
+      desktopEnabled.checked = false;
+    }finally{
+      requesting = false;
+    }
+  }
+  localStorage.setItem("ro.notice",desktopEnabled.checked ? "on" : "off");
+  checkedUntil = Date.now();
+  updateNotices(Notification.permission==='default' ? '通知を許可できませんでした。ブラウザのサイト設定をご確認ください。' : '');
+};
+function sendNotice(body,tag){
+  if(testNotice.disabled) return;
+  if(Notification.permission!=='granted'){
+    updateNotices();
+    return;
+  }
+  const failed = () => updateNotices('通知を表示できませんでした。ブラウザとOSの通知設定をご確認ください。');
+  try{
+    const notice = new Notification('マッスルマーチ',{body,tag,silent:true});
+    notice.onerror = failed;
+    notice.onclick = () => {
+      window.focus();
+      notice.close();
+    };
+  }catch{
+    failed();
+  }
+}
+testNotice.onclick = () => sendNotice('テスト通知です。','march-test');
+function checkNotices(now,next){
+  const previous = checkedUntil;
+  checkedUntil = now;
+  if(testNotice.disabled) return;
+  for(const lead of [5,1,0]){
+    const start = lead ? next : next-period;
+    const at = start-lead*minute;
+    if(at<=previous || at>now || now-at>=minute) continue;
+    const time = japanTime(start).slice(0,5);
+    sendNotice(lead ? time+' 開始まであと'+lead+'分' : time+' 開始です。','march-'+start);
+  }
+}
+function japanTime(ms){
+  return new Date(ms+9*60*minute).toISOString().slice(11,19);
+}
+function tick(now){
+  if(!marchEnabled.checked) return;
+  const elapsed = (now-5*minute)%period;
+  const next = now-elapsed+period;
+  checkNotices(now,next);
+  const seconds = Math.ceil((next-now)/1000);
+  const pad = value => String(value).padStart(2,'0');
+  $("marchNext").textContent = '次回 '+japanTime(next).slice(0,5);
+  $("marchClock").textContent = pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+  march.classList.toggle('urgent',seconds<=60);
+}
+function refreshTimer(){
+  march.hidden = !marchEnabled.checked;
+  checkedUntil = Date.now();
+  updateNotices();
+  tick(Date.now());
+}
+marchEnabled.onchange = () => {
+  localStorage.setItem("ro.march",marchEnabled.checked ? "on" : "off");
+  refreshTimer();
+};
+$("marchOptions").onclick = () => {
+  tabs[2].click();
+  window.scrollTo(0,0);
+  marchEnabled.focus({preventScroll:true});
+};
+document.addEventListener('visibilitychange',() => {
+  updateNotices();
+  tick(Date.now());
+});
+refreshTimer();
+setInterval(() => tick(Date.now()),500);
+
 render();
+window.addEventListener("storage", event => {
+  if(event.key !== "data" || event.newValue === savedData) return;
+  data = loadData();
+  hideContextMenu();
+  document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+  render();
+});
+if(localStorage.getItem("ro.ping") !== "off") startPing();
+setInterval(updateSummary,5000);
 </script>
 
 </body>
