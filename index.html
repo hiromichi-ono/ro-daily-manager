@@ -1197,6 +1197,7 @@ option{background:var(--panel-solid);color:var(--text)}
 <div id="contextMenu" class="context-menu" role="menu" aria-hidden="true">
   <div id="contextMenuTitle" class="context-menu-title"></div>
   <button id="renameMenuBtn" class="menu-btn" type="button">名前変更</button>
+  <button id="levelMenuBtn" class="menu-btn" type="button">レベル変更</button>
   <button id="questTypeMenuBtn" class="menu-btn" type="button">クエスト種別変更</button>
   <div id="questTypeSubmenu" class="context-submenu">
     <button class="submenu-btn" type="button" data-type="daily">daily</button>
@@ -1237,6 +1238,7 @@ const questTypeEl = $("questType");
 const contextMenuEl = $("contextMenu");
 const contextMenuTitleEl = $("contextMenuTitle");
 const renameMenuBtn = $("renameMenuBtn");
+const levelMenuBtn = $("levelMenuBtn");
 const questTypeMenuBtn = $("questTypeMenuBtn");
  const questTypeSubmenuEl = $("questTypeSubmenu");
 const editCellTimeMenuBtn = $("editCellTimeMenuBtn");
@@ -1509,6 +1511,7 @@ function hideContextMenu(){
 
 function showContextMenu(x, y, target){
   contextTarget = target;
+  levelMenuBtn.hidden = target.type !== "char";
   
   if(target.type === "cell"){
     contextMenuTitleEl.textContent = `${target.charName} - クエスト`;
@@ -2203,6 +2206,21 @@ renameMenuBtn.addEventListener("click", () => {
   }
 
   renameQuest(target.id);
+});
+
+levelMenuBtn.addEventListener("click", () => {
+  if(contextTarget?.type !== "char") return;
+  const char = data.chars.find(c => c.name === contextTarget.id);
+  hideContextMenu();
+  if(!char) return;
+
+  const input = prompt(char.name + " のレベル（空欄で解除）", char.lv);
+  if(input === null) return;
+  const level = input.trim();
+  if(level === char.lv) return;
+  char.lv = level;
+  save();
+  render();
 });
 
 questTypeMenuBtn.addEventListener("click", () => {
